@@ -1,0 +1,22 @@
+USE dtb_ss02;
+CREATE TABLE customers (
+customer_id INT PRIMARY KEY,
+FullName VARCHAR(100),
+Email VARCHAR(100),
+Age INT
+);
+ALTER TABLE customers
+MODIFY customer_id INT AUTO_INCREMENT;
+ALTER TABLE customers
+MODIFY FullName VARCHAR(100) NOT NULL;
+ALTER TABLE customers
+MODIFY Email VARCHAR(100) NOT NULL;
+ALTER TABLE customers
+ADD CONSTRAINT uq_email UNIQUE (Email);
+ALTER TABLE customers
+MODIFY Age INT NOT NULL;
+ALTER TABLE customers
+ADD CONSTRAINT check_Age CHECK ( Age >= 1 );
+
+
+
